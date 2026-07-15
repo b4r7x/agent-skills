@@ -72,6 +72,50 @@ Best used in plan mode — saves plan.md and populates SQL todos automatically.
 
 ---
 
+### [`sota-structure`](./sota-structure/)
+
+Research-backed file/folder structure doctrine for TypeScript projects and monorepos — naming, barrels, test placement, per-surface taxonomies (React SPA, Ink TUI, command CLI, Hono server, publishable libs) — plus the audit procedure and mass-rename refactor protocol. Backed by measured data from vercel, shadcn, TanStack, vitest, and bulletproof-react sources ([evidence](./sota-structure/references/evidence.md)).
+
+**Triggers:** "fix the structure", "structure audit", "where does this file go", "file naming policy", "barrel files", "popraw strukturę", "audyt struktury"
+
+**What it does:**
+1. Answers placement/naming/splitting decisions with verdict tables (barrels, hyphens, folder-vs-file, file size)
+2. Prescribes per-surface structure: bulletproof taxonomy for UI only; commands/ for CLIs; app.route() for Hono; domain modules for libs
+3. Defines the structural refactor protocol: pure-move commits, ts-morph codemods, lockstep handoff updates, full gates between phases
+4. Provides the audit procedure with measurable metrics and a rationalization-counter table
+
+---
+
+## Audit Pipeline
+
+A two-skill pipeline: audit a codebase to convergence, then execute the resulting fix spec — both with parallel strongest-model subagents, both keeping the main context thin. Cost is explicitly not a concern: as many subagents as needed for the highest quality.
+
+### [`nuke-audit`](./nuke-audit/)
+
+Maximum-intensity multi-agent quality audit of a scope or the whole codebase. Read-only — produces artifacts, never edits source.
+
+**Triggers:** "nuke audit", "deep audit", "full quality audit", "make it all SOTA"
+
+**What it does:**
+1. Recon (stack, conventions, gates) + SOTA research (web + docs) → a per-repo quality bar
+2. Waves of auditors — one agent per quality lens per file chunk (15 lenses: correctness, security, structure, DRY, KISS/YAGNI, architecture, anti-slop, types, errors, dead code, tests, conventions, performance, stack, hygiene)
+3. Every candidate finding is adversarially verified by an independent skeptic before entering the ledger
+4. Fresh waves repeat until two consecutive rounds find nothing new
+5. Writes a scorecard + a self-contained, phased `fix-spec.md` for handoff — then stops
+
+### [`nuke-fix`](./nuke-fix/)
+
+Executes a fix spec from `nuke-audit` (or any spec with phases, parallel-safe batches, and acceptance criteria) in a fresh session.
+
+**Triggers:** "nuke fix", "execute the fix spec", "run the audit fixes"
+
+**What it does:**
+1. Baseline gates, then per phase: parallel implementation batches → fresh validators (acceptance criteria + re-audit of changed files + gates) → fix loop until zero issues of any severity remain
+2. Final full-sweep verification (correctness/security + structure/quality + completeness)
+3. Resumable via `fix-progress.md`; leaves the working tree uncommitted for human review
+
+---
+
 ## React Skills
 
 A suite of 8 React skills extracted from senior-level patterns, anti-patterns, and decision guides. Use individually or start with `react-senior-guide` as an entry point.
