@@ -3,7 +3,7 @@ name: react-useref
 description: Use when deciding between useRef and useState, implementing DOM access, storing mutable values between renders, or integrating external libraries. Covers the 4 valid cases and the useEffectEvent replacement.
 metadata:
   author: b4r7x
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # React useRef
@@ -47,10 +47,13 @@ const start = () => {
 };
 const stop = () => clearInterval(intervalRef.current);
 
-// Previous value
+// Previous value — the write happens in the effect, never during render
 const prevPriceRef = useRef(price);
 useEffect(() => { prevPriceRef.current = price; });
 const diff = price - prevPriceRef.current;
+// For comparing prev vs current DURING render (adjust-state pattern),
+// use useState instead — see react-useeffect, anti-pattern #6. Both are
+// correct; the difference is when the comparison happens.
 
 // First render flag
 const isFirstRender = useRef(true);

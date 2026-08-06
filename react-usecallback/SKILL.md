@@ -3,7 +3,7 @@ name: react-usecallback
 description: Use when writing or reviewing useCallback usage in React components. Covers React Compiler impact, when useCallback is justified, and the most common mistake (useCallback without memo).
 metadata:
   author: b4r7x
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # React useCallback
@@ -19,7 +19,7 @@ React Compiler 1.0 (Oct 2025) auto-applies memoization at build time. **Don't ad
 **Exceptions where manual useCallback is still needed:**
 - External libraries not compiled by React Compiler (older react-hook-form, animation libs)
 - Functions used as `useEffect` dependencies that can't be moved inside the effect
-- Custom hooks exporting functions — wrap in useCallback for stable references
+- Custom hooks exporting functions that consumers demonstrably need stable — the fn lands in consumers' effect deps or memo'd children (see scope note below)
 - Measured performance issues the compiler doesn't fix
 
 ## Without React Compiler
@@ -63,17 +63,20 @@ useEffect(() => {
 }, [fetchData]); // stable reference = runs once
 ```
 
-### 2. Custom hook exports
+### 2. Custom hook exports — scope note
+
 ```jsx
 function useCart() {
   const [items, setItems] = useState([]);
-  // ✅ Stable references for hook consumers
+  // ✅ Stable reference — consumers put addItem in effect deps
   const addItem = useCallback((item) => {
     setItems(prev => [...prev, item]);
   }, []);
   return { items, addItem };
 }
 ```
+
+This case is justified when you can NAME the consumer that needs the stability (the fn goes into a consumer's `useEffect` deps, a `memo()`'d child, or context value). For **library hooks other developers consume**, the doctrine is the opposite: start unmemoized, plain functions, and add useCallback only when a profiler or a concrete consumer requirement demands it — that territory belongs to `react-hook-authoring`, and its rules win there. This skill governs app-internal component code.
 
 ### 3. Context provider functions
 ```jsx
@@ -92,7 +95,8 @@ function AuthProvider({ children }) {
 | Using React Compiler? | Don't add useCallback manually |
 | Passing fn to `memo()`'d child? | ✅ useCallback |
 | Function in useEffect deps? | ✅ useCallback (or move fn inside effect) |
-| Exporting fn from custom hook? | ✅ useCallback |
+| Exporting fn from an app-internal hook, consumer needs stability? | ✅ useCallback |
+| Authoring a library hook for other developers? | ❌ Start plain — `react-hook-authoring` governs |
 | Event handler without memo on child? | ❌ Skip — it's dead code |
 
 ## Common Mistake

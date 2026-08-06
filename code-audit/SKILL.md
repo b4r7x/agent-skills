@@ -1,9 +1,9 @@
 ---
 name: code-audit
-description: Comprehensive codebase quality audit using parallel agents. Checks DRY, SRP, anti-slop, naming, file organization, type safety, error handling, patterns, dead code, architecture, and reusability. Produces findings report + fix plan for multi-agent execution. Use when the user wants to audit code quality, review architecture, check for smells, run a quality check, or says "audit", "code audit", "quality check", "review codebase".
+description: Comprehensive codebase quality audit using parallel agents. Checks DRY, SRP, anti-slop, naming, file organization, type safety, error handling, patterns, dead code, architecture, and reusability. Produces findings report + fix plan for multi-agent execution. Use when the user wants to audit code quality, review architecture, check for smells, or says "code audit", "quality check", "review codebase". NOT for a slop-only pass on named files (anti-slop) and not when the user is unsure which audit fits (audit-toolkit routes).
 metadata:
   author: b4r7x
-  version: "1.0.0"
+  version: "1.1.0"
   argument-hint: <number-of-agents> [scope]
 ---
 
@@ -101,7 +101,7 @@ Group findings by category. Be thorough but only flag real issues -- no false po
 [Full audit checklist -- see below]
 ```
 
-Launch ALL agents in a single message (parallel). Use `subagent_type: "Explore"` and `model: "opus"`.
+Before launching, print one line the user can sanity-check: `N agents × M files (scope: X) — launching`. Then launch ALL agents in a single message (parallel). Use `subagent_type: "Explore"` with the strongest model available on the platform (never hardcode a model id — resolve it at run time).
 
 ### Phase 4 -- Synthesize Findings
 

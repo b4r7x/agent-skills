@@ -1,9 +1,9 @@
 ---
 name: sota-structure
-description: Use when organizing, naming, splitting, or auditing files and folders in TypeScript projects and monorepos — deciding where code lives, what a file is named, whether to add a folder or an index.ts barrel, where tests go, or when planning a structural refactor with mass moves/renames. Triggers: "fix the structure", "structure audit", "where does this file go", "file naming policy", "barrel files", "split this file", "popraw strukturę", "audyt struktury".
+description: Use when organizing, naming, splitting, or auditing files and folders in TypeScript projects and monorepos — deciding where code lives, what a file is named, whether to add a folder or an index.ts barrel, where tests go, or when planning a structural refactor with mass moves/renames. Triggers: "fix the structure", "structure audit", "where does this file go", "file naming policy", "barrel files", "split this file". NOT for code-content quality (code-audit / anti-slop) and not for non-TypeScript ecosystems — its evidence and taxonomies are TS-specific.
 metadata:
   author: b4r7x
-  version: "1.0.0"
+  version: "1.1.0"
   argument-hint: [scope]
 ---
 

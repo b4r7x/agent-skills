@@ -3,7 +3,7 @@ name: react-hook-authoring-fix
 description: Audits custom React hooks for overengineering, memoization issues, consumer DX problems, and known antipatterns, then applies fixes. Use when the user wants to audit hooks, fix hook patterns, clean up memoization, or asks "audit hooks", "fix hooks", "check my hooks". Applies the react-hook-authoring principles.
 metadata:
   author: b4r7x
-  version: "1.0.0"
+  version: "1.1.0"
   argument-hint: <file-paths-or-globs>
 ---
 
@@ -22,6 +22,7 @@ Parse the argument as file paths or glob patterns. If no argument is provided, a
 
 Read `../react-hook-authoring/SKILL.md` for the decision tree and antipatterns.
 Read `../react-hook-authoring/references/approaches.md` for Approach A/B details.
+If those paths do not exist (single-skill install), invoke the `react-hook-authoring` skill directly instead; if it is not installed at all, stop and tell the user this skill depends on it.
 
 ### Step 3 — Audit each hook
 

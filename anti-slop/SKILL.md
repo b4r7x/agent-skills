@@ -1,9 +1,9 @@
 ---
 name: anti-slop
-description: Audits source code files for AI-generated slop patterns — unnecessary comments, over-engineering, defensive over-coding, AI voice markers, dead code, type workarounds, and verbose patterns. Outputs a structured report with line references and severity. Use when the user wants to audit code for AI slop, check code quality, find unnecessary comments, detect over-engineering, or asks "audit this", "check for slop", "anti-slop", "review for AI patterns".
+description: Audits source code files for AI-generated slop patterns — unnecessary comments, over-engineering, defensive over-coding, AI voice markers, dead code, type workarounds, and verbose patterns. Outputs a structured report with line references and severity. Use when the user wants to find AI slop in specific files, find unnecessary comments, detect over-engineering, or asks "check for slop", "anti-slop", "review for AI patterns". NOT for whole-repo quality audits (that is code-audit's job — or audit-toolkit when unsure which audit fits) and not for prose/README style (humanize-readme).
 metadata:
   author: b4r7x
-  version: "1.0.0"
+  version: "1.1.0"
   argument-hint: <file-paths-or-globs>
 ---
 
@@ -25,7 +25,7 @@ Parse the argument as file paths or glob patterns. Expand globs to a concrete fi
 
 **Supported extensions:** `.ts`, `.tsx`, `.js`, `.jsx`, `.py`, `.go`, `.rs`, `.java`, `.rb`, `.php`, `.swift`, `.kt`
 
-Skip files larger than 1000 lines — flag them as "skipped (too large)" in the report. For those, audit only the first 500 lines.
+Files larger than 1000 lines: audit only the first 500 lines and mark the file's report entry `partial — first 500 of N lines`; never present a partial audit as complete.
 
 If no argument is provided, prompt the user:
 > "Which files should I audit? Pass file paths or glob patterns (e.g. `src/**/*.ts`)."

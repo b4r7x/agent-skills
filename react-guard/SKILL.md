@@ -1,6 +1,9 @@
 ---
 name: react-guard
-description: React code validation guard. Loads React-specific skills and validates patterns, hooks, and component architecture.
+description: Use after writing or modifying React components (.tsx/.jsx), before committing React changes, or when reviewing a React PR — "validate the React code", "react guard", "check these components". Loads the React review skills and runs a BLOCKER/WARNING/INFO checklist over the changed files. Works standalone, no Next.js required. NOT for designing new hooks or choosing patterns — route through react-senior-guide for that.
+metadata:
+  author: b4r7x
+  version: "1.1.0"
 ---
 
 # React Guard

@@ -3,7 +3,7 @@ name: react-hook-authoring
 description: Use when writing, reviewing, or designing custom React hooks for component libraries. Covers memoization decisions, consumer DX, controlled/uncontrolled patterns, and function stability. Prevents overengineering — start simple, add complexity only when profiler demands it. This skill should be used when building hooks that other developers will consume.
 metadata:
   author: b4r7x
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # React Hook Authoring
@@ -94,6 +94,8 @@ useLayoutEffect(() => {
 ```
 
 Libraries do ref-during-render because `useLayoutEffect` causes SSR warnings. With `"use client"`, use `useLayoutEffect` — it's safe and React-compliant.
+
+When the mirrored callback is only ever read *inside effects* and you can require React 19.2+, `useEffectEvent` replaces this manual ref mirror entirely (see `react-useref`, Case 3). The ref + `useLayoutEffect` pattern remains the answer for reads outside effects and for libraries supporting older React.
 
 ### 4. Forcing consumer to memoize
 

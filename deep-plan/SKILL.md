@@ -1,9 +1,9 @@
 ---
 name: deep-plan
-description: Takes a rough, unpolished prompt idea and autonomously turns it into an implementation plan. Researches the project deeply, asks clarifying questions, generates a precise internal prompt, then executes it to produce a structured plan with todos. Designed for plan mode. Use when the user gives a vague feature request, rough idea, or "dirty" prompt and wants a ready-to-execute implementation plan — e.g. "plan this", "deep plan", "turn this into a plan", "zaplanuj to", "zrób plan".
+description: Takes a rough, unpolished prompt idea and autonomously turns it into an implementation plan. Researches the project deeply, asks clarifying questions, generates a precise internal prompt, then executes it to produce a structured plan with todos. Designed for plan mode. Use when the user gives a vague feature request, rough idea, or "dirty" prompt and wants a ready-to-execute implementation plan — e.g. "plan this", "deep plan", "turn this into a plan". NOT for debugging an existing bug (root-cause it instead), not for a task so small the plan would be longer than the change, and not when the user only wants the refined prompt without a plan (improve-prompt).
 metadata:
   author: b4r7x
-  version: "1.0.0"
+  version: "1.1.0"
   argument-hint: <rough-idea>
 ---
 
@@ -58,8 +58,8 @@ Build an internal understanding of **current state** vs **desired state**.
 Review the ambiguities list from Phase 1, filtered by what Phase 2 answered.
 
 For each remaining ambiguity:
-- Ask the user **one question at a time** using the `ask_user` tool
-- Prefer **multiple-choice** questions (provide a `choices` array) — faster for the user
+- Ask the user **one question at a time** using the harness's question tool (`AskUserQuestion` on Claude Code, `ask_user` on Copilot CLI; plain text when neither exists)
+- Prefer **multiple-choice** questions — faster for the user
 - Put the recommended option first with `(Recommended)` suffix
 - Ask a maximum of 5 questions — if more remain, make reasonable inferences and state them in the plan
 
@@ -105,11 +105,10 @@ Now execute the prompt you generated in Phase 4. Produce a structured implementa
 4. **Todos** — ordered list of actionable tasks with clear descriptions
 5. **Considerations** — edge cases, risks, things to verify after implementation
 
-**If operating in plan mode** (the primary use case):
-- Save the plan to `plan.md` in the session workspace
-- Populate the SQL `todos` table with actionable items (descriptive kebab-case IDs, full descriptions)
-- Set up `todo_deps` for any ordering constraints
-- Call `exit_plan_mode` to present the plan for user approval
+**If operating in plan mode** (the primary use case) — use the harness's native mechanisms:
+- Copilot CLI: save the plan to `plan.md` in the session workspace, populate the SQL `todos` table (descriptive kebab-case IDs, full descriptions), set up `todo_deps` for ordering constraints, call `exit_plan_mode`
+- Claude Code: present the plan via `ExitPlanMode` for approval; after approval, track the todos with the task tools
+- Other harnesses: output the plan and the ordered todo list directly
 
 **If NOT in plan mode:**
 - Output the plan directly in the response

@@ -23,7 +23,7 @@ A crash-safe orchestration engine for work too big for one pass: run rounds of s
 - The user asked for a time-boxed quick look.
 - The task is generative (build a feature) — this is an audit substrate, not a build planner.
 
-Complements nuke-audit (a full audit→fix-spec methodology); convergence-loop is the orchestration substrate that nuke-audit or any other charter runs on.
+Complements nuke-audit (a full audit→fix-spec methodology with its own built-in convergence loop — it does NOT run on this engine); convergence-loop is a standalone substrate for charters that lack one: the focused audits in this repo (release-audit, handoff-readiness, docs-deploy-readiness, security-surface-audit, jargon-leak) and any custom fan-out you compose.
 
 ## How it works
 

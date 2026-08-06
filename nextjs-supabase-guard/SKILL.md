@@ -1,6 +1,9 @@
 ---
 name: nextjs-supabase-guard
-description: Full-stack validation guard for Next.js + Supabase projects. Orchestrates code-quality, react-guard, nextjs-guard, and Supabase-specific skills.
+description: Use after writing or modifying code in a Next.js + Supabase project, before committing, or when reviewing such a PR — "validate the stack", "full-stack guard", "check the supabase integration". Orchestrates code-quality, react-guard, nextjs-guard, and Supabase-specific skills through a phased workflow. NOT for projects without Supabase (nextjs-guard) or without Next.js (react-guard).
+metadata:
+  author: b4r7x
+  version: "1.1.0"
 ---
 
 # Next.js + Supabase Guard
@@ -118,9 +121,9 @@ Output a structured report:
 PASS / PASS WITH WARNINGS / BLOCKED
 ```
 
-## Key Rules from CLAUDE.md to Always Check
+## Example Convention Set to Check
 
-These are the most commonly violated project conventions:
+The project's OWN instruction files (CLAUDE.md, AGENTS.md) are the authority — read them first and check what they actually mandate. The list below is an example convention set from a reference project, useful as a default checklist when the project defines none; wherever the project's rules differ, the project wins:
 
 1. **Dependency rule**: `app/ -> features/ -> components/, lib/, types/`
 2. **Thin route files**: No business logic in `app/` — import and render only

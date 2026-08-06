@@ -1,9 +1,9 @@
 ---
 name: human-commit
-description: Generates human-like git commit messages based on staged or unstaged changes. Reads git diff, analyzes what changed, and outputs 3 natural commit message options that sound like they were written by a developer — not AI. This skill should be used when the user wants a commit message, asks "what should I write for commit", "generate commit message", "human like commit", "wiadomość do commita", or just asks for help committing.
+description: Generates human-like git commit messages based on staged or unstaged changes. Reads git diff, analyzes what changed, and outputs 3 natural commit message options that sound like they were written by a developer — not AI. This skill should be used when the user wants a commit message, asks "what should I write for commit", "generate commit message", "human like commit", or just asks for help committing. NOT for changelogs, release notes, or PR descriptions — it writes commit subjects only.
 metadata:
   author: b4r7x
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Human Commit

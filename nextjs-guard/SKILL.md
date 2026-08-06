@@ -1,6 +1,9 @@
 ---
 name: nextjs-guard
-description: Next.js code validation guard. Loads Next.js-specific skills and validates routing, RSC boundaries, and data patterns.
+description: Use after writing or modifying Next.js App Router code, before committing, or when reviewing a Next.js PR — "validate the Next.js code", "nextjs guard", "check the app router changes". Loads the Next.js skill set plus react-guard and validates routing, RSC boundaries, and data patterns. NOT for plain React without Next.js (react-guard alone) and not for the full-stack Supabase pipeline (nextjs-supabase-guard).
+metadata:
+  author: b4r7x
+  version: "1.1.0"
 ---
 
 # Next.js Guard

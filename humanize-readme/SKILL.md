@@ -1,9 +1,9 @@
 ---
 name: humanize-readme
-description: Rewrites a README.md to remove AI slop — buzzwords, generic openers, fake enthusiasm, and formulaic structure — replacing it with direct, honest, human-sounding writing. This skill should be used when the user wants to humanize a README, remove AI-generated writing patterns, make documentation sound less like ChatGPT wrote it, or asks to "fix the README", "humanize readme", "remove AI slop", "make it sound human".
+description: Rewrites a README.md to remove AI slop — buzzwords, generic openers, fake enthusiasm, and formulaic structure — replacing it with direct, honest, human-sounding writing. This skill should be used when the user wants to humanize a README, remove AI-generated writing patterns, make documentation sound less like ChatGPT wrote it, or asks to "humanize readme", "make it sound human", "remove AI slop from the docs". NOT for factual drift (whether the README's claims are still true — that is a docs-accuracy audit) and not for source code slop (anti-slop).
 metadata:
   author: b4r7x
-  version: "1.0.0"
+  version: "1.1.0"
   argument-hint: <readme-path>
 ---
 
@@ -15,8 +15,10 @@ Reads the current `README.md`, audits it for AI slop patterns, then rewrites it 
 
 ### Step 1 — Read the README
 
+Use the path passed as the argument; default to `README.md` when none was given:
+
 ```bash
-cat README.md
+cat <readme-path>   # e.g. cat docs/README.md — falls back to cat README.md
 ```
 
 Also check what the project actually is (to rewrite with specifics, not generics):

@@ -1,9 +1,9 @@
 ---
 name: anti-slop-fix
-description: Runs the anti-slop audit on source code files and automatically applies fixes for detected issues. Invokes the anti-slop analysis first, then fixes each issue in-place. Use when the user wants to clean up AI slop automatically, fix slop patterns, or asks "fix slop", "clean up code", "auto-fix slop", "anti-slop fix".
+description: Runs the anti-slop audit on source code files and automatically applies fixes for detected issues. Invokes the anti-slop analysis first, then fixes each issue in-place. Use when the user wants to clean up AI slop automatically, fix slop patterns, or asks "fix slop", "auto-fix slop", "anti-slop fix". NOT when the user only wants the report (anti-slop) and not for whole-repo remediation from an audit's findings — that is a fix-plan execution, not a slop sweep.
 metadata:
   author: b4r7x
-  version: "1.0.0"
+  version: "1.1.0"
   argument-hint: <file-paths-or-globs>
 ---
 
@@ -15,7 +15,7 @@ Runs the anti-slop audit and automatically applies fixes to detected issues.
 
 ### Step 1 — Run the audit
 
-Execute the full anti-slop analysis workflow (Steps 1-5 from the `anti-slop` skill) on the provided file paths or globs. Read `../anti-slop/references/slop-code-patterns.md` for the pattern catalog.
+Execute the full anti-slop analysis workflow (Steps 1-5 from the `anti-slop` skill) on the provided file paths or globs. Read `../anti-slop/references/slop-code-patterns.md` for the pattern catalog. If that path does not exist (single-skill install), invoke the `anti-slop` skill directly instead; if it is not installed at all, stop and tell the user this skill depends on it.
 
 Store the results internally — do NOT output the full report yet.
 
@@ -100,12 +100,10 @@ For each semi-auto issue:
 
 ### Verify
 
-Run your linter and tests to confirm nothing broke:
-
-\`\`\`bash
-npm run lint && npm test
-\`\`\`
+<lint + test output>
 ```
+
+After applying fixes, run the project's narrowest matching lint and test commands yourself (from package.json scripts or the repo's docs) and include their output in the report. Only when no such commands exist, tell the user what to run manually. Never end the report with unverified fixes presented as done.
 
 If there were no issues to fix:
 ```

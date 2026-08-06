@@ -3,7 +3,7 @@ name: react-design-patterns
 description: Use when choosing a React component pattern — custom hooks, control props, compound components, headless components, render props, container/presentational, or other architectural patterns. Includes 13 patterns with decision guide and 2025 popularity ranking.
 metadata:
   author: b4r7x
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # React Design Patterns
@@ -82,29 +82,12 @@ Family of subcomponents sharing state via local context. Used by Radix UI, Headl
 
 ```jsx
 const TabsContext = createContext(null);
-function Tabs({ children, defaultTab }) {
-  const [activeTab, setActiveTab] = useState(defaultTab);
-  const value = useMemo(() => ({ activeTab, setActiveTab }), [activeTab]);
-  return <TabsContext.Provider value={value}>{children}</TabsContext.Provider>;
-}
-Tabs.Tab = function({ id, children }) {
-  const { activeTab, setActiveTab } = useContext(TabsContext);
-  return <button className={activeTab === id ? 'active' : ''} onClick={() => setActiveTab(id)}>{children}</button>;
-};
-Tabs.Panel = function({ id, children }) {
-  const { activeTab } = useContext(TabsContext);
-  return activeTab === id ? <div>{children}</div> : null;
-};
+function Tabs({ children, defaultTab }) { /* owns [activeTab, setActiveTab], provides both via context */ }
+Tabs.Tab = /* reads context, renders the trigger button */
+Tabs.Panel = /* reads context, renders children when active */
 ```
 
-Always guard with a custom hook:
-```jsx
-function useTabs() {
-  const ctx = useContext(TabsContext);
-  if (!ctx) throw new Error('Tabs.* must be used inside <Tabs>');
-  return ctx;
-}
-```
+Shape: the parent owns the state and provides it via local context; dot-namespaced subcomponents consume it; a `useTabs()` guard hook throws when a subcomponent renders outside `<Tabs>`. The full runnable implementation lives in the `react-usecontext` skill (single owner of this example) — load it when you build one.
 
 ## 4. Headless Component ⭐⭐⭐⭐
 

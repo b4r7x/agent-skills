@@ -1,20 +1,20 @@
 ---
 name: react-senior-guide
-description: Use when writing or reviewing any React code as a comprehensive reference. Routes to 7 specialized React skills covering hooks, patterns, and anti-patterns. Includes cross-cutting principles and an AI code review checklist.
+description: Use when writing or reviewing any React code as a comprehensive reference. Routes to 9 specialized React skills covering hooks, patterns, anti-patterns, and custom-hook authoring — load the matched skill, don't just read this table. Includes cross-cutting principles and an AI code review checklist.
 metadata:
   author: b4r7x
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # React Senior Guide
 
 ## Overview
 
-Comprehensive React reference that routes to specialized skills. Use this as an entry point — it tells you which skill to read for your specific situation.
+Comprehensive React reference that routes to specialized skills. Use this as an entry point — match your situation in the table, then **load the matched skill(s) with the Skill tool before acting**. This table is a router, not a summary: the principles below cover only the cross-cutting basics, and every row's real depth lives in the routed skill. Load only the 1–2 skills the situation matches — never all of them.
 
 ## Skill Router
 
-| I need to... | Read |
+| I need to... | Load |
 |--------------|------|
 | Decide if useCallback is needed | `react-usecallback` |
 | Decide if useMemo is needed | `react-usememo` |
@@ -23,6 +23,8 @@ Comprehensive React reference that routes to specialized skills. Use this as an 
 | Know if useEffect is the right tool | `react-useeffect` |
 | Choose a component pattern (hooks, compound, headless...) | `react-design-patterns` |
 | Review code for bugs and anti-patterns | `react-anti-patterns` |
+| Design a custom hook other developers will consume | `react-hook-authoring` (its doctrine overrides the memoization skills for library hooks — see Principle 3) |
+| Audit or fix existing custom hooks | `react-hook-authoring-fix` |
 | Optimize render performance | `react-usememo` + `react-usecallback` |
 | Decide between useState vs useReducer vs useRef | `react-useref` + `react-anti-patterns` |
 | Integrate external library (D3, maps, charts) | `react-useref` + `react-useeffect` |
@@ -45,7 +47,7 @@ const fullName = `${first} ${last}`;
 - Component appeared on screen → **useEffect**
 
 ### 3. Measure Before Optimizing
-Never add useMemo/useCallback/memo "just in case". Profile with React DevTools first. The only exception: useMemo on Context Provider value (well-understood, predictable benefit).
+Never add useMemo/useCallback/memo "just in case". Profile with React DevTools first. The only exception: useMemo on Context Provider value (well-understood, predictable benefit). For custom hooks meant for other developers, this principle is doctrine: start unmemoized entirely — `react-hook-authoring` owns that territory and overrides any per-hook skill's advice for library hooks.
 
 ### 4. Reference Stability Matters for Objects, Not Primitives
 React compares primitives (string, number, boolean) by value. Memoizing them is pointless. Objects and arrays are compared by reference — that's where useMemo/useCallback matter.

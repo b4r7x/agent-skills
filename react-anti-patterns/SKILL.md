@@ -3,7 +3,7 @@ name: react-anti-patterns
 description: Use when reviewing React code — especially AI-generated code — to catch common anti-patterns. Covers 18 anti-patterns with detection difficulty, including stale closures, state mutation, useEffect abuse, and boolean explosion.
 metadata:
   author: b4r7x
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # React Anti-patterns
@@ -28,6 +28,8 @@ const handleDelayedAlert = () => {
   setTimeout(() => alert(`Count: ${countRef.current}`), 3000);
 };
 ```
+
+The ref pattern is right here because the read happens in a UI event handler. When the stale callback lives inside an *effect*, React 19.2+ replaces this workaround with `useEffectEvent` — see `react-useref`, Case 3.
 
 ### 2. Component Inside Component
 ```jsx

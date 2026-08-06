@@ -1,6 +1,9 @@
 ---
 name: code-quality
-description: Universal code quality principles — DRY, KISS, YAGNI, SRP. Use for any project, any language.
+description: Reference of universal code quality principles — DRY, KISS, YAGNI, SRP — with anti-pattern tables. Load it as the quality bar ALONGSIDE a review, audit, or guard (code-audit, react-guard, and the other guards load it); framework-agnostic. NOT an entry point — it has no workflow of its own, so for "audit this" reach for code-audit or audit-toolkit instead.
+metadata:
+  author: b4r7x
+  version: "1.1.0"
 ---
 
 # Code Quality Principles

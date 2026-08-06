@@ -20,8 +20,8 @@ One entry point that maps the entire audit-and-fix toolkit and routes you to the
 | Your goal | Reach for |
 |---|---|
 | One go/no-go answer: "is it ready to ship?" | **release-audit** (detects shape, dispatches the right dimensions, one scorecard + blockers) |
-| Deep audit → prioritized fix-spec → execute the fixes | **nuke-audit** (audit→spec), then **nuke-fix** (execute the spec) |
-| Run a large audit that must CONVERGE and survive usage limits / crashes | **convergence-loop** (the orchestration engine the heavy audits run on) |
+| Deep audit → prioritized fix-spec → execute the fixes | **nuke-audit** (audit→spec), then **nuke-exec** (execute the spec — formerly nuke-fix) |
+| Run a large audit that must CONVERGE and survive usage limits / crashes | **convergence-loop** (the orchestration engine this repo's focused audits run on) |
 | Is a publishable artifact (package/library/SDK/CLI/registry) handoff-ready? | **handoff-readiness** |
 | Is a docs / content site deploy-ready (coverage, accuracy, SEO, prose)? | **docs-deploy-readiness** |
 | What attack surface does this expose (web / local server / CLI / lib / deploy)? | **security-surface-audit** (audit of exposure) · **security-review** (implementation-time checklist) |
@@ -29,7 +29,7 @@ One entry point that maps the entire audit-and-fix toolkit and routes you to the
 | Cross-package duplication, missed reuse, consolidation targets | **reusability-audit** |
 | DRY / SRP / naming / dead code / types / errors across the codebase | **code-audit** |
 | AI-slop: filler comments, over-engineering, defensive over-coding | **anti-slop** (audit) · **anti-slop-fix** (auto-fix) |
-| Maximum-rigor quality / correctness sweep on critical code | **thermo-nuclear-review** · **thermo-nuclear-code-quality-review** |
+| Maximum-rigor quality / correctness sweep on critical code | **nuke-audit** in full mode |
 | Apply state-of-the-art bar to whatever you are building or reviewing | **sota** (before) · **sota-verify** (after implementing a spec) |
 | User-facing prose reads machine-generated | **humanizer** (any text) · **humanize-readme** (READMEs) |
 | React code quality | **react-senior-guide** (+ its subskills) |
@@ -45,9 +45,9 @@ release-audit        quick gate: is it ready? scorecard + ship-blockers (stop he
       │ NOT READY and you want it fixed
       ▼
 nuke-audit           deep multi-round audit → converged findings ledger → prioritized fix-spec
-      │              (runs ON convergence-loop; pulls dimension content from the focused + library skills above)
+      │              (has its own convergence loop; pulls dimension content from the focused + library skills above)
       ▼
-nuke-fix             execute the fix-spec phase by phase, fresh-agent validation per phase, gates green
+nuke-exec            execute the fix-spec phase by phase, fresh-agent validation per phase, gates green
       ▼
 sota-verify          confirm the implemented spec meets the bar; loop until clean
       ▼
@@ -60,7 +60,7 @@ The focused skills (**handoff-readiness**, **docs-deploy-readiness**, **security
 ## How to pick (fast)
 
 1. **Just want a verdict?** → **release-audit**. Done.
-2. **Want it actually fixed?** → **nuke-audit** → **nuke-fix**.
+2. **Want it actually fixed?** → **nuke-audit** → **nuke-exec**.
 3. **One known dimension?** → invoke that focused/library skill directly (router table above).
 4. **Big codebase, long run, limit-prone?** → whichever audit, but make sure it runs on **convergence-loop**.
 
@@ -68,6 +68,6 @@ The focused skills (**handoff-readiness**, **docs-deploy-readiness**, **security
 
 - **Trying to load everything.** This skill is a map, not a bundle. Force-loading 15 skills blows the context window. Name and invoke the ONE that fits the goal.
 - **Deep audit when a gate would do.** If the human only wants go/no-go, **release-audit** answers in one pass — don't spin up **nuke-audit**.
-- **Gate when they wanted fixes.** "Is it ready?" → release-audit. "Make it ready" → nuke-audit → nuke-fix. Match the verb.
+- **Gate when they wanted fixes.** "Is it ready?" → release-audit. "Make it ready" → nuke-audit → nuke-exec. Match the verb.
 - **Skipping the runtime caveats.** No static audit proves a clean-environment build, a publish smoke, or a screen-reader pass. Always hand those to the human.
 - **Referencing skills via @-paths.** Name them; @-paths force-load and burn context.
