@@ -1,6 +1,6 @@
 # agent-skills
 
-Skills for GitHub Copilot CLI, Claude Code, and other agent-based tools. 31 skills in four groups: standalone tools, an audit family, a React suite, and stack guards.
+Skills for GitHub Copilot CLI, Claude Code, and other agent-based tools. 35 skills in five groups: disciplines, standalone tools, an audit family, a React suite, and stack guards.
 
 ## Install all skills
 
@@ -13,6 +13,22 @@ npx skills add b4r7x/agent-skills
 ```bash
 npx skills add b4r7x/agent-skills@improve-prompt
 ```
+
+## Disciplines
+
+Rules an agent follows while it writes code, not an audit it runs afterwards.
+
+### [`change-discipline`](./change-discipline/)
+
+Makes each change the way a strong senior would: reproduce and understand first, fix the root cause where every caller routes through, reuse or move existing code instead of copying it, prefer the project's own components and installed dependencies, migrate callers and delete the old path, and cut speculative abstractions, guards and error-masking catches. Sized by need, not by fewest lines. It loads through session hooks ([activation](./change-discipline/references/activation.md)), and `review` checks the working tree (or `staged`) against its self-check.
+
+**Triggers:** "fix the root cause", "don't just patch it", "stop duplicating", "no overengineering", "how would a senior do this"
+
+### [`vertical-slices`](./vertical-slices/)
+
+Plans work as vertical slices: each step goes through every layer it needs (the code, its wiring into the app, a test that drives it the way a person uses it, the docs that name it), leaves the app building and green, and is exactly one commit. `split` cuts a messy working tree or branch into such commits without an editor or an interactive prompt, and `check` reports, read-only, the commits that are half-done, test-only, wiring-only, mixed or red. Commit messages stay with [`human-commit`](./human-commit/); the check line and the proof go into the task's notes or the PR description.
+
+**Triggers:** "plan this in slices", "vertical slices", "split into commits", "commit this properly", "are my commits right", "rozbij na commity"
 
 ## Standalone tools
 
@@ -46,11 +62,23 @@ Research-backed file/folder structure doctrine for TypeScript projects and monor
 
 **Triggers:** "fix the structure", "structure audit", "where does this file go", "barrel files"
 
+### [`orchestrate`](./orchestrate/)
+
+Runs a multi-model implementation in any repo: decomposes a step into work packages, and for each one an owner agent writes the failing tests and a brief, a cheaper implementer model builds, the owner runs the project's gates, an independent model reviews for conformance, one fix round, a confirmation. Packages run in waves with fresh gate agents, seats fall back along a usage ladder, and commits happen only at a green gate when authorised.
+
+**Triggers:** "orchestrate this with the crew", "plan into packages, implement, review, fix", "run the package loop", "crew: impl=… review=…"
+
 ### [`jargon-leak`](./jargon-leak/)
 
 Discovers a repo's internal vocabulary (codenames, pet abstractions, project-specific shorthand), finds it leaking onto public surfaces (docs, APIs, CLI output, errors), and prices each rename by ripple cost.
 
 **Triggers:** "jargon audit", "internal names leaking", "is our API vocabulary public-ready"
+
+### [`ai-tool-malware-check`](./ai-tool-malware-check/)
+
+Checks a machine for malware and supply-chain attacks that target AI coding tools: Claude Code, Codex, Gemini CLI, Cursor, opencode, Copilot, Kiro, Antigravity, VS Code-family extensions, MCP servers, skills and plugins. A read-only scan matches a catalog of known incidents (each fact marked verified or unverified) and runs generic checks for hooks, MCP servers, persistence, worm files and exposed tokens. It never prints a secret value, and it removes nothing until you approve the list.
+
+**Triggers:** "am I affected", "malware check", "IOC scan", a pasted security advisory about an AI tool
 
 ## Audit family
 

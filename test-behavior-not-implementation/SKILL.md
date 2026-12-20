@@ -2,7 +2,7 @@
 name: test-behavior-not-implementation
 description: Testing philosophy based on Kent C. Dodds' Testing Trophy and TkDodo's testing principles. Enforces behavior-based testing, mocking discipline, accessible queries, and the "fewer better tests" principle. Use when writing, reviewing, or auditing tests in any TypeScript/React project. Triggers on test files, test commands, or mentions of testing strategy.
 metadata:
-  author: voitz
+  author: b4r7x
   version: "1.0.0"
 ---
 
@@ -33,6 +33,8 @@ Do NOT assert on:
 - Component instance methods
 - Hook return internals that consumers don't use
 - How many times a function was called (unless that IS the behavior)
+
+Public interface means the unit's exports, not only the app's or library's. Logic with branches (parsing, math, rules) goes in a pure function in its own module and gets fast tests through that module's exports; slower tests through the outer API only check that the parts work together. A unit test that's hard to write means that logic is mixed with I/O: move it out instead of skipping the test or mocking around it.
 
 ### 2. Write fewer, longer tests
 

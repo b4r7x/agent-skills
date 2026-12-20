@@ -2,7 +2,7 @@
 name: expo-bulletproof-structure
 description: Bulletproof Expo project structure pattern for React Native apps. Enforces thin routing layer, feature-based modules, dependency direction rules, and Expo Router conventions. Use when creating files, scaffolding features, or making architectural decisions in any Expo/React Native project.
 metadata:
-  author: voitz
+  author: b4r7x
   version: "1.0.0"
 ---
 
