@@ -192,7 +192,7 @@ Expo Router + features/ directory doctrine: dependency rule, naming conventions,
 
 ### [`test-behavior-not-implementation`](./test-behavior-not-implementation/)
 
-Testing philosophy enforcement (Testing Trophy): behavior-based tests, mocking discipline, accessible queries, fewer-better tests.
+Testing philosophy enforcement (Testing Trophy): behavior-based tests, mocking discipline, accessible queries, fewer-better tests, and no flaky ones: a test waits for the effect, never for a fixed time.
 
 ## Contributing
 

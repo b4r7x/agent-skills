@@ -1,6 +1,6 @@
 ---
 name: test-behavior-not-implementation
-description: Testing philosophy based on Kent C. Dodds' Testing Trophy and TkDodo's testing principles. Enforces behavior-based testing, mocking discipline, accessible queries, and the "fewer better tests" principle. Use when writing, reviewing, or auditing tests in any TypeScript/React project. Triggers on test files, test commands, or mentions of testing strategy.
+description: Testing philosophy based on Kent C. Dodds' Testing Trophy and TkDodo's testing principles. Enforces behavior-based testing, mocking discipline, accessible queries, and the "fewer better tests" principle. Use when writing, reviewing, or auditing tests in any project (the examples are TypeScript/React), or when a test is flaky: it fails only sometimes, in CI or on a busy machine. Triggers on test files, test commands, or mentions of testing strategy.
 metadata:
   author: b4r7x
   version: "1.0.0"
@@ -65,6 +65,27 @@ NEVER mock internal modules just to isolate units. Import the real module.
 
 "Clicking submit with valid data shows success" and "clicking submit with valid data calls the API" are testing the same behavior from two angles — merge them. Users experience one thing, test one thing.
 
+### 7. Same code, same result
+
+This holds in every language. A test that sometimes fails with no change in the code is a bug. Find what it races with, delay that step on purpose until the test fails every time, then fix it. A re-run, a retry or a longer sleep only hides it.
+
+- **Drive the step yourself:** fire the timer, advance the fake clock or feed the data by hand, then assert. Nothing is left to wait for.
+- **If you can't, wait for the effect:** poll for the very thing you assert, with a limit of a few seconds (`findBy*`, `waitFor`, Playwright's `expect(locator)`, a loop over the GUI's event queue). A fixed sleep passes on a fast machine and fails on a busy one.
+- **Fix every input:** seeded random numbers, a set date, time zone and locale, no network, no real device.
+- **Stand alone:** each test has its own temp folder and state, and passes by itself, in any order and beside others.
+- **Give numbers a tolerance with a reason:** wide enough for rounding, narrow enough that the bug you fear turns it red.
+- **Measure speed in a benchmark:** a time limit in a test checks the machine, not the code.
+- **See it red once:** a bug fix on the old code, a new behavior before its code exists or when you break the code on purpose.
+
+```ts
+// Flaky: on a busy machine the message comes after 100 ms
+await sleep(100)
+expect(screen.getByText("Saved")).toBeVisible()
+
+// Reliable: waits for the message, and fails only if it never comes
+expect(await screen.findByText("Saved")).toBeVisible()
+```
+
 ## TkDodo's Principles
 
 ### Don't test what the framework already tests
@@ -128,6 +149,8 @@ When reviewing or auditing tests, check for:
 - **Assertions on call count** — `toHaveBeenCalledTimes(1)` when count isn't the contract
 - **Spying on internal methods** — `vi.spyOn` on functions that aren't public API
 - **Mocking internal modules** — `vi.mock()` for modules that work in test env
+- **Fixed waits** — `sleep`, `setTimeout` or `waitForTimeout` before an assertion, or a wall-clock limit as the assertion
+- **Never seen red** — a test nobody has watched fail
 - **Overengineered setup** — `beforeEach` doing what each test does anyway
 - **Missing error/edge cases** — empty input, null/undefined, boundary values, cleanup on unmount
 - **Missing accessibility assertions** — ARIA attributes, keyboard navigation, focus management
